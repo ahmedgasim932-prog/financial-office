@@ -1,0 +1,576 @@
+{
+  "weeklyFee": 3000,
+  "numWeeks": 16,
+  "weekNames": [
+    "الأسبوع 1",
+    "الأسبوع 2",
+    "الأسبوع 3",
+    "الأسبوع 4",
+    "الأسبوع 5",
+    "الأسبوع 6",
+    "الأسبوع 7",
+    "الأسبوع 8",
+    "الأسبوع 9",
+    "الأسبوع 10",
+    "الأسبوع 11",
+    "الأسبوع 12",
+    "الأسبوع 13",
+    "الأسبوع 14",
+    "الأسبوع 15",
+    "الأسبوع 16"
+  ],
+  "batches": {
+    "9": [
+      {
+        "id": "9-0-1703123456000",
+        "name": "عبدالرازق بابكر محمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-1-1703123456001",
+        "name": "ابراهيم يوسف محمد علي أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-2-1703123456002",
+        "name": "أبوبكر الأمين عله أحمد",
+        "position": "عضو في المكتب الاجتماعي والعلاقات العامة",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-3-1703123456003",
+        "name": "أحمد عادل صالح عبد الرحيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-4-1703123456004",
+        "name": "أحمد عبد العزيز أحمد الريح",
+        "position": "مشرف المكتب الأكاديمي، عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-5-1703123456005",
+        "name": "أحمد محمد مساعد احمد",
+        "position": "مشرف مكتب التنظيم، عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-6-1703123456006",
+        "name": "أحمد قاسم محمد احمد الطيب",
+        "position": "مشرف المكتب المالي، عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-7-1703123456007",
+        "name": "أحمد محمد حسين عبد الله",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-8-1703123456008",
+        "name": "حسام الدين محمد النور",
+        "position": "مشرف المكتب الرياضي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-9-1703123456009",
+        "name": "حسين محمد عبدالله احمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-10-1703123456010",
+        "name": "الخاتم جاد محمد حمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-11-1703123456011",
+        "name": "عبد الباقي عادل الفاتح العربي",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-12-1703123456012",
+        "name": "عبد السلام محمد عيسى عبدالله",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-13-1703123456013",
+        "name": "علي مؤتمن علي عبد القادر",
+        "position": "رئيس الرابطة",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-14-1703123456014",
+        "name": "عمر طه الدين عبد الرحمن محمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-15-1703123456015",
+        "name": "مبارك عز العرب المبارك اسماعيل",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-16-1703123456016",
+        "name": "محمد خالد ابشر الطيب",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-17-1703123456017",
+        "name": "محمد رفيق احمد علي محمد",
+        "position": "مشرف المكتب التقني",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-18-1703123456018",
+        "name": "محمد عادل سعيد المكي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-19-1703123456019",
+        "name": "محمد علي يوسف احمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-20-1703123456020",
+        "name": "مصطفى السني مصطفى البشير",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-21-1703123456022",
+        "name": "أبو ذر أبو القاسم عبدالله احمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-22-1703123456023",
+        "name": "ياسر عمر طه رحمة الله",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "9-23-1703123456024",
+        "name": "أحمد بلال حامد",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "10": [
+      {
+        "id": "10-0-1703123456025",
+        "name": "أحمد محمد أحمد",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-1-1703123456026",
+        "name": "فاطمة علي حسن",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-2-1703123456027",
+        "name": "محمد خالد عبدالله",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-3-1703123456028",
+        "name": "سارة إبراهيم محمد",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-4-1703123456029",
+        "name": "عمر حسن علي",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-5-1703123456030",
+        "name": "مريم أحمد محمود",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-6-1703123456031",
+        "name": "خالد محمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-7-1703123456032",
+        "name": "نور الدين إبراهيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-8-1703123456033",
+        "name": "ليلى حسن أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-9-1703123456034",
+        "name": "يوسف محمد خالد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-10-1703123456035",
+        "name": "آية أحمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-11-1703123456036",
+        "name": "حسن محمد إبراهيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-12-1703123456037",
+        "name": "زينب علي أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-13-1703123456038",
+        "name": "إبراهيم محمد حسن",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-14-1703123456039",
+        "name": "سلمى أحمد محمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-15-1703123456040",
+        "name": "محمود علي حسن",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-16-1703123456041",
+        "name": "رحمة محمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-17-1703123456042",
+        "name": "طارق أحمد محمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-18-1703123456043",
+        "name": "هدى حسن أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-19-1703123456044",
+        "name": "علي محمد إبراهيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-20-1703123456045",
+        "name": "سمية أحمد حسن",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "10-21-1703123456046",
+        "name": "عبدالله محمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "11": [
+      {
+        "id": "11-0-1703123456047",
+        "name": "محمد أحمد محمد",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-1-1703123456048",
+        "name": "عائشة علي حسن",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-2-1703123456049",
+        "name": "عبدالرحمن خالد عبدالله",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-3-1703123456050",
+        "name": "خديجة إبراهيم محمد",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-4-1703123456051",
+        "name": "سعيد حسن علي",
+        "position": "عضو في المكتب التنفيذي",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-5-1703123456052",
+        "name": "زهراء أحمد محمود",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-6-1703123456053",
+        "name": "عمران محمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-7-1703123456054",
+        "name": "فاطمة الزهراء إبراهيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-8-1703123456055",
+        "name": "ياسين حسن أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-9-1703123456056",
+        "name": "زكريا محمد خالد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-10-1703123456057",
+        "name": "أمينة أحمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-11-1703123456058",
+        "name": "بلال محمد إبراهيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-12-1703123456059",
+        "name": "رقية علي أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-13-1703123456060",
+        "name": "إسماعيل محمد حسن",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-14-1703123456061",
+        "name": "صفية أحمد محمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-15-1703123456062",
+        "name": "عمار علي حسن",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-16-1703123456063",
+        "name": "جليلة محمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-17-1703123456064",
+        "name": "حسن أحمد محمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-18-1703123456065",
+        "name": "نفيسة حسن أحمد",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-19-1703123456066",
+        "name": "مصطفى محمد إبراهيم",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-20-1703123456067",
+        "name": "كوثر أحمد حسن",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "11-21-1703123456068",
+        "name": "سليم محمد علي",
+        "position": "",
+        "status": "active",
+        "payments": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+        "createdAt": "2026-12-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "exportedAt": "2026-12-22T00:00:00.000Z",
+  "version": "1.0"
+}

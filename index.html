@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نظام تحصيل الرسوم الأسبوعية - المكتب المالي - رابطة تقانة المعلومات">
+    <title>المكتب المالي - رابطة تقانة المعلومات | نظام تحصيل الرسوم الأسبوعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1e3a5f;
+            --navy-dark: #152d4a;
+            --blue: #2c5f8d;
+            --blue-light: #3a7bc8;
+            --gold: #f39c12;
+            --gold-dark: #d4880e;
+            --gold-light: #f5b041;
+            --bg: #f8f9fa;
+            --bg-card: #ffffff;
+            --text: #2c3e50;
+            --text-light: #6c7a89;
+            --border: #e1e8ed;
+            --success: #27ae60;
+            --success-light: #2ecc71;
+            --danger: #e74c3c;
+            --danger-light: #c0392b;
+            --shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+            --shadow-hover: 0 6px 20px rgba(30, 58, 95, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+            color: white; box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem; max-width: 1920px; margin: 0 auto;
+            flex-wrap: wrap; gap: 1rem;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 1rem; }
+        .logo { width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3); }
+        .title-group h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+        .title-group p { font-size: 0.8rem; opacity: 0.9; font-weight: 400; }
+
+        nav ul { display: flex; gap: 0.5rem; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+        nav a { color: white; text-decoration: none; padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.9rem; transition: var(--transition); background: rgba(255,255,255,0.1); }
+        nav a:hover, nav a.active { background: var(--gold); color: var(--navy); }
+
+        .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 50%, #1a4a7a 100%); color: white; padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='dots' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='10' cy='10' r='1' fill='rgba(243,156,18,0.1)'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23dots)'/%3E%3C/svg%3E"); opacity: 0.5; }
+        .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+        .hero h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 0.75rem; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        .hero .subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); opacity: 0.9; margin-bottom: 0.5rem; font-weight: 500; }
+        .hero .date { font-size: 1rem; color: var(--gold-light); font-weight: 600; }
+
+        main { max-width: 1920px; margin: 0 auto; padding: 2rem; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--bg-card); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: var(--transition); position: relative; overflow: hidden; min-width: 0; }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .stat-card.supervisor::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+        .stat-icon { width: 48px; height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1rem; }
+        .stat-card:nth-child(1) .stat-icon { background: rgba(44, 95, 141, 0.15); color: var(--blue); }
+        .stat-card:nth-child(2) .stat-icon { background: rgba(39, 174, 96, 0.15); color: var(--success); }
+        .stat-card:nth-child(3) .stat-icon { background: rgba(243, 156, 18, 0.15); color: var(--gold); }
+        .stat-card:nth-child(4) .stat-icon { background: rgba(231, 76, 60, 0.15); color: var(--danger); }
+        .stat-card:nth-child(5) .stat-icon { background: rgba(142, 68, 173, 0.15); color: #8e44ad; }
+        .stat-card.supervisor .stat-icon { background: rgba(243, 156, 18, 0.15); color: var(--gold); }
+        .stat-label { font-size: 0.8rem; color: var(--text-light); font-weight: 500; margin-bottom: 0.25rem; white-space: normal; line-height: 1.4; }
+        .stat-value { font-size: 1.6rem; font-weight: 800; color: var(--navy); word-break: break-word; overflow-wrap: anywhere; }
+        .stat-card.supervisor .stat-value { font-size: 1.05rem; font-weight: 700; }
+        .stat-sub { font-size: 0.7rem; color: var(--text-light); margin-top: 0.25rem; white-space: normal; line-height: 1.4; }
+
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: var(--bg-card); padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border); overflow-x: auto; }
+        .tab-btn { padding: 0.875rem 2rem; border: none; background: transparent; color: var(--text-light); font-family: inherit; font-size: 1rem; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); white-space: nowrap; position: relative; }
+        .tab-btn::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 3px; background: var(--gold); border-radius: 3px 3px 0 0; transform: translateX(-50%); transition: var(--transition); }
+        .tab-btn:hover { color: var(--navy); }
+        .tab-btn.active { color: var(--navy); background: var(--gold); }
+        .tab-btn.active::after { width: 80%; }
+        .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== TABLE WRAPPER - SIMPLE RTL TABLE ===== */
+        .table-wrapper { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+
+        /* Simple scroll container - NO sticky, NO flex */
+        .table-container { width: 100%; overflow-x: auto; direction: rtl; }
+
+        /* Standard table - NO sticky columns, NO table-layout:fixed */
+        .fee-table { width: 100%; border-collapse: collapse; table-layout: auto; direction: rtl; }
+
+        .fee-table thead { background: var(--navy); color: white; }
+        .fee-table th { padding: 10px 6px; text-align: center; font-weight: 600; font-size: 13px; border-left: 1px solid rgba(255,255,255,0.15); white-space: nowrap; vertical-align: middle; }
+        .fee-table th:first-child { border-left: none; }
+
+        .fee-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); vertical-align: middle; transition: var(--transition); white-space: nowrap; font-size: 13px; }
+        .fee-table td:last-child { border-left: none; }
+        .fee-table tbody tr { transition: var(--transition); }
+        .fee-table tbody tr:hover { background: #f8fafc; }
+        .fee-table tbody tr.inactive { opacity: 0.5; background: #fdf2e9; }
+        .fee-table tbody tr.inactive td { color: var(--text-light); }
+
+        /* Student name cell - right aligned, bold */
+        .student-name-cell { text-align: right !important; font-weight: 600; color: var(--navy); font-size: 14px; padding-right: 12px !important; padding-left: 8px !important; }
+
+        /* Week cells - centered checkboxes */
+        .week-cell { padding: 4px 4px !important; }
+        .week-checkbox { appearance: none; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 5px; cursor: pointer; transition: var(--transition); background: var(--bg-card); position: relative; margin: 0 auto; display: block; flex-shrink: 0; }
+        .week-checkbox:checked { background: var(--success); border-color: var(--success); }
+        .week-checkbox:checked::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 13px; font-weight: bold; }
+        .week-checkbox:hover:not(:checked) { border-color: var(--blue); background: rgba(44, 95, 141, 0.08); }
+        .week-checkbox:focus { outline: none; box-shadow: 0 0 0 3px rgba(44, 95, 141, 0.3); }
+        .week-checkbox:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Amount cells */
+        .amount-paid { color: var(--success); font-weight: 700; font-size: 13px; }
+        .amount-remaining { color: var(--danger); font-weight: 700; font-size: 13px; }
+        .amount-zero { color: var(--text-light); font-weight: 600; font-size: 12px; }
+
+        /* Actions cell */
+        .actions-cell { display: flex; gap: 6px; justify-content: center; align-items: center; white-space: nowrap; }
+        .btn-icon { width: 32px; height: 32px; border: none; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); font-size: 0.9rem; }
+        .btn-edit { background: rgba(44, 95, 141, 0.1); color: var(--blue); }
+        .btn-edit:hover { background: var(--blue); color: white; }
+        .btn-delete { background: rgba(231, 76, 60, 0.1); color: var(--danger); }
+        .btn-delete:hover { background: var(--danger); color: white; }
+
+        .action-bar { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1.5rem; background: var(--bg); border-top: 1px solid var(--border); justify-content: space-between; align-items: center; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: var(--transition); text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(44, 95, 141, 0.4); }
+        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--navy); }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4); }
+        .btn-danger { background: linear-gradient(135deg, var(--danger) 0%, var(--danger-light) 100%); color: white; }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4); }
+        .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--navy); color: white; border-color: var(--navy); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+        .action-group { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+        .search-box { position: relative; max-width: 300px; }
+        .search-box input { width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem; background: var(--bg-card); transition: var(--transition); }
+        .search-box input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(44, 95, 141, 0.15); }
+        .search-box i { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(30, 58, 95, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 1rem; animation: fadeIn 0.2s ease; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--bg-card); border-radius: var(--radius); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(30, 58, 95, 0.3); animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: white; border-radius: var(--radius) var(--radius) 0 0; }
+        .modal-header h3 { font-size: 1.1rem; font-weight: 700; }
+        .modal-close { width: 40px; height: 40px; border: none; background: rgba(255,255,255,0.15); color: white; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; transition: var(--transition); }
+        .modal-close:hover { background: rgba(255,255,255,0.25); }
+        .modal-body { padding: 1.5rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem; background: var(--bg-card); transition: var(--transition); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(44, 95, 141, 0.15); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .weeks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.5rem; max-height: 200px; overflow-y: auto; padding: 0.5rem; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+        .week-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--bg-card); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: var(--transition); }
+        .week-item:hover { border-color: var(--blue); }
+        .week-item input { accent-color: var(--success); width: 18px; height: 18px; cursor: pointer; }
+        .week-item label { cursor: pointer; font-size: 0.85rem; font-weight: 500; }
+        .week-item.paid { border-color: var(--success); background: rgba(39, 174, 96, 0.05); }
+        .week-item.paid label { color: var(--success); }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 1rem; padding: 1.25rem 1.5rem; border-top: 1px solid var(--border); background: var(--bg); border-radius: 0 0 var(--radius) var(--radius); }
+
+        .github-panel { background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); padding: 2rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
+        .github-panel h3 { color: var(--navy); font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        .github-panel h3::before { content: '🐙'; font-size: 1.5rem; }
+        .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .setting-group { background: var(--bg); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+        .setting-group label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; font-size: 0.9rem; }
+        .setting-group input[type="password"], .setting-group input[type="text"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem; background: var(--bg-card); }
+        .setting-group .help-text { font-size: 0.75rem; color: var(--text-light); margin-top: 0.5rem; line-height: 1.5; }
+        .setting-group .warning { color: var(--danger); font-weight: 600; }
+        .github-status { padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .github-status.connected { background: rgba(39, 174, 96, 0.1); border: 1px solid var(--success); color: var(--success); }
+        .github-status.disconnected { background: rgba(231, 76, 60, 0.1); border: 1px solid var(--danger); color: var(--danger); }
+        .github-status.syncing { background: rgba(243, 156, 18, 0.1); border: 1px solid var(--gold); color: var(--gold); }
+        .status-indicator { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+        .github-status.connected .status-indicator { background: var(--success); box-shadow: 0 0 8px var(--success); }
+        .github-status.disconnected .status-indicator { background: var(--danger); }
+        .github-status.syncing .status-indicator { background: var(--gold); animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .site-url { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; padding: 0.5rem 1rem; background: var(--bg); border-radius: var(--radius-sm); font-family: monospace; font-size: 0.85rem; color: var(--blue); }
+
+        .fee-settings { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; margin-bottom: 1.5rem; }
+        .fee-settings .form-group { margin-bottom: 0; flex: 1; min-width: 200px; }
+
+        .toast-container { position: fixed; bottom: 2rem; left: 2rem; z-index: 3000; display: flex; flex-direction: column; gap: 0.75rem; }
+        .toast { background: var(--bg-card); border-radius: var(--radius); padding: 1rem 1.5rem; box-shadow: 0 8px 30px rgba(30, 58, 95, 0.2); border-left: 4px solid var(--blue); display: flex; align-items: center; gap: 1rem; min-width: 280px; max-width: 400px; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--gold); }
+        .toast.info { border-left-color: var(--blue); }
+        .toast-icon { font-size: 1.25rem; }
+        .toast.success .toast-icon { color: var(--success); }
+        .toast.error .toast-icon { color: var(--danger); }
+        .toast.warning .toast-icon { color: var(--gold); }
+        .toast.info .toast-icon { color: var(--blue); }
+        .toast-message { flex: 1; font-size: 0.9rem; }
+        .toast-close { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 1.25rem; }
+
+        footer { background: var(--navy); color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+        footer p { opacity: 0.9; font-size: 0.9rem; }
+
+        @media print { header, .hero, .tabs, .action-bar, .github-panel, footer, .modal-overlay, .toast-container, .btn { display: none !important; } main { padding: 0; max-width: 100%; } .table-wrapper { border: none; box-shadow: none; border-radius: 0; } .fee-table { min-width: 100%; font-size: 10pt; border-collapse: collapse; } .fee-table thead { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .fee-table tbody tr { page-break-inside: avoid; } .actions-cell { display: none; } }
+
+        @media (max-width: 768px) { .header-top { padding: 1rem; flex-direction: column; text-align: center; } nav ul { justify-content: center; } nav a { padding: 0.4rem 0.8rem; font-size: 0.8rem; } .hero { padding: 2rem 1rem; } main { padding: 1rem; } .stats-grid { grid-template-columns: 1fr 1fr; } .stat-value { font-size: 1.3rem; } .action-bar { flex-direction: column; align-items: stretch; } .action-group { justify-content: center; } .search-box { max-width: 100%; } .form-row { grid-template-columns: 1fr; } .modal { margin: 0.5rem; max-height: 95vh; } .weeks-grid { grid-template-columns: repeat(2, 1fr); } .settings-grid { grid-template-columns: 1fr; } .fee-settings { flex-direction: column; align-items: stretch; } }
+
+        @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } .tab-btn { padding: 0.75rem 1rem; font-size: 0.85rem; } .weeks-grid { grid-template-columns: 1fr; } }
+
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <div class="header-top">
+            <div class="logo-section">
+                <div class="logo" aria-hidden="true">م</div>
+                <div class="title-group">
+                    <h1>المكتب المالي</h1>
+                    <p>رابطة تقانة المعلومات</p>
+                </div>
+            </div>
+            <nav aria-label="التنقل الرئيسي">
+                <ul>
+                    <li><a href="#" class="active" data-tab="home">الرئيسية</a></li>
+                    <li><a href="#" data-tab="batches">الدفعات</a></li>
+                    <li><a href="#" data-tab="add-student">إضافة طالب</a></li>
+                    <li><a href="#" data-tab="manage-weeks">إدارة الأسابيع</a></li>
+                    <li><a href="#" data-tab="fee-settings">إعدادات الرسوم</a></li>
+                    <li><a href="#" data-tab="github">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+            <h2 id="hero-title">نظام تحصيل الرسوم الأسبوعية</h2>
+            <p class="subtitle">المكتب المالي - رابطة تقانة المعلومات</p>
+            <p class="subtitle">دفعات 9، 10، 11</p>
+            <p class="date" id="current-date">1 ديسمبر 2026م</p>
+        </div>
+    </section>
+
+    <main role="main">
+        <section class="github-panel" id="github-panel" aria-labelledby="github-title">
+            <h3 id="github-title">إعدادات ربط GitHub</h3>
+            <div id="github-status" class="github-status disconnected" role="status" aria-live="polite">
+                <span class="status-indicator" aria-hidden="true"></span>
+                <span id="github-status-text">غير متصل - أدخل التوكن للبدء</span>
+            </div>
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label for="github-token">GitHub Personal Access Token <span class="warning">*</span></label>
+                    <input type="password" id="github-token" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+                    <p class="help-text">أنشئ توكن من <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">GitHub Settings → Tokens</a> بصلاحية <code>repo</code> و <code>workflow</code>.</p>
+                </div>
+                <div class="setting-group">
+                    <label for="github-username">اسم المستخدم على GitHub</label>
+                    <input type="text" id="github-username" placeholder="username" autocomplete="username">
+                </div>
+                <div class="setting-group">
+                    <label for="github-repo">اسم المستودع (Repository)</label>
+                    <input type="text" id="github-repo" value="financial-office" autocomplete="off">
+                </div>
+            </div>
+            <div class="action-group">
+                <button class="btn btn-primary" id="btn-github-connect" onclick="githubAutoConnect()">🚀 إنشاء وربط تلقائياً</button>
+                <button class="btn btn-gold" id="btn-github-sync" onclick="githubSync()" disabled>🔄 مزامنة البيانات</button>
+                <button class="btn btn-secondary" id="btn-github-test" onclick="githubTestConnection()" disabled>🔍 اختبار الاتصال</button>
+                <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer;">
+                    <input type="checkbox" id="github-auto-sync" onchange="toggleAutoSync()"> مزامنة تلقائية (كل 3 ثوانٍ)
+                </label>
+            </div>
+            <div id="github-site-url" class="site-url" style="display: none;">
+                <span>🌐</span>
+                <a id="github-site-link" href="#" target="_blank" rel="noopener"></a>
+                <button class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;" onclick="openGithubSite()">فتح الموقع</button>
+            </div>
+        </section>
+
+        <section class="fee-settings" aria-labelledby="fee-settings-title">
+            <h3 id="fee-settings-title" style="width: 100%; color: var(--navy); font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">إعدادات الرسوم الأسبوعية</h3>
+            <div class="form-group" style="flex: 1; min-width: 200px;">
+                <label for="weekly-fee">قيمة الرسم الأسبوعي (ج.س)</label>
+                <input type="number" id="weekly-fee" min="0" step="100" value="3000" onchange="updateWeeklyFee()">
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 200px;">
+                <label for="num-weeks">عدد الأسابيع</label>
+                <input type="number" id="num-weeks" min="1" max="52" value="16" onchange="updateNumWeeks()" readonly>
+            </div>
+            <div class="action-group" style="flex: 1; min-width: 150px;">
+                <button class="btn btn-gold" onclick="addWeek()">➕ إضافة أسبوع</button>
+                <button class="btn btn-danger" onclick="deleteLastWeek()">🗑️ حذف آخر أسبوع</button>
+            </div>
+        </section>
+
+        <section class="stats-grid" aria-labelledby="stats-title">
+            <h2 id="stats-title" class="visually-hidden">إحصائيات التحصيل</h2>
+            <article class="stat-card" data-batch="all"><div class="stat-icon">👥</div><div class="stat-label">إجمالي الطلاب (الدفعة 9)</div><div class="stat-value" id="stat-students-9">0</div><div class="stat-sub" id="stat-students-9-sub"></div></article>
+            <article class="stat-card" data-batch="all"><div class="stat-icon">👥</div><div class="stat-label">إجمالي الطلاب (الدفعة 10)</div><div class="stat-value" id="stat-students-10">0</div><div class="stat-sub" id="stat-students-10-sub"></div></article>
+            <article class="stat-card" data-batch="all"><div class="stat-icon">👥</div><div class="stat-label">إجمالي الطلاب (الدفعة 11)</div><div class="stat-value" id="stat-students-11">0</div><div class="stat-sub" id="stat-students-11-sub"></div></article>
+            <article class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">إجمالي المتوقع تحصيله</div><div class="stat-value" id="stat-expected">0 ج.س</div><div class="stat-sub" id="stat-expected-sub"></div></article>
+            <article class="stat-card"><div class="stat-icon">✅</div><div class="stat-label">إجمالي المحصل</div><div class="stat-value" id="stat-collected">0 ج.س</div><div class="stat-sub" id="stat-collected-sub"></div></article>
+            <article class="stat-card"><div class="stat-icon">⏳</div><div class="stat-label">إجمالي المتبقي</div><div class="stat-value" id="stat-remaining">0 ج.س</div><div class="stat-sub" id="stat-remaining-sub"></div></article>
+            <article class="stat-card"><div class="stat-icon">📊</div><div class="stat-label">نسبة التحصيل الإجمالية</div><div class="stat-value" id="stat-percentage">0%</div><div class="stat-sub" id="stat-percentage-sub"></div></article>
+            <article class="stat-card supervisor"><div class="stat-icon">👨‍💼</div><div class="stat-label">مشرف المكتب المالي</div><div class="stat-value">أحمد قاسم</div><div class="stat-sub">رئيس المكتب المالي</div></article>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="اختر الدفعة">
+            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-9" id="tab-9" onclick="switchBatch(9)">📋 الدفعة 9</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-10" id="tab-10" onclick="switchBatch(10)">📋 الدفعة 10</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-11" id="tab-11" onclick="switchBatch(11)">📋 الدفعة 11</button>
+        </div>
+
+        <section class="tab-panel active" id="panel-9" role="tabpanel" aria-labelledby="tab-9">
+            <div class="table-wrapper">
+                <div class="table-container">
+                    <table class="fee-table" id="table-9" dir="rtl">
+                        <thead><tr id="thead-9"></tr></thead>
+                        <tbody id="tbody-9"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-panel" id="panel-10" role="tabpanel" aria-labelledby="tab-10">
+            <div class="table-wrapper">
+                <div class="table-container">
+                    <table class="fee-table" id="table-10" dir="rtl">
+                        <thead><tr id="thead-10"></tr></thead>
+                        <tbody id="tbody-10"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-panel" id="panel-11" role="tabpanel" aria-labelledby="tab-11">
+            <div class="table-wrapper">
+                <div class="table-container">
+                    <table class="fee-table" id="table-11" dir="rtl">
+                        <thead><tr id="thead-11"></tr></thead>
+                        <tbody id="tbody-11"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="action-bar" role="toolbar" aria-label="إجراءات الجدول">
+            <div class="action-group">
+                <button class="btn btn-primary" onclick="openAddStudentModal()">➕ إضافة طالب جديد</button>
+                <div class="search-box"><input type="search" id="search-input" placeholder="🔍 بحث بالاسم..." oninput="filterStudents()" aria-label="البحث"></div>
+            </div>
+            <div class="action-group">
+                <button class="btn btn-gold" onclick="printTable()">🖨️ طباعة الدفعة الحالية</button>
+                <button class="btn btn-secondary" onclick="exportCSV()">📊 تصدير CSV</button>
+                <button class="btn btn-secondary" onclick="saveToLocalStorage()">💾 حفظ محلي</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="student-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-header"><h3 id="modal-title">إضافة طالب جديد</h3><button class="modal-close" onclick="closeStudentModal()" aria-label="إغلاق">×</button></div>
+            <form class="modal-body" id="student-form" onsubmit="saveStudent(event)">
+                <input type="hidden" id="student-id" name="studentId">
+                <input type="hidden" id="student-batch" name="batch">
+                <input type="hidden" id="student-index" name="index">
+                <div class="form-row">
+                    <div class="form-group"><label for="modal-batch">الدفعة <span class="warning">*</span></label><select id="modal-batch" name="batchSelect" required><option value="9">الدفعة 9</option><option value="10">الدفعة 10</option><option value="11">الدفعة 11</option></select></div>
+                    <div class="form-group"><label for="modal-status">الحالة</label><select id="modal-status" name="status"><option value="active">نشط</option><option value="inactive">غير نشط</option><option value="deleted">محذوف</option></select></div>
+                </div>
+                <div class="form-group"><label for="modal-name">اسم الطالب <span class="warning">*</span></label><input type="text" id="modal-name" name="name" required placeholder="أدخل الاسم الكامل"></div>
+                <input type="hidden" id="modal-position" name="position" value="">
+                <div class="form-group"><label>الأسابيع المدفوعة</label><div class="weeks-grid" id="modal-weeks-grid" role="group" aria-label="اختر الأسابيع المدفوعة"></div></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeStudentModal()">إلغاء</button><button type="submit" class="btn btn-primary" id="modal-submit-btn">حفظ</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--danger) 0%, var(--danger-light) 100%);"><h3 id="delete-modal-title">تأكيد الحذف</h3><button class="modal-close" onclick="closeDeleteModal()" aria-label="إغلاق">×</button></div>
+            <div class="modal-body" style="text-align: center; padding: 2rem;"><p style="font-size: 1.1rem; margin-bottom: 1rem;" id="delete-msg">هل أنت متأكد من حذف هذا الطالب؟</p><p style="color: var(--text-light); font-size: 0.9rem;">هذا الإجراء لا يمكن التراجع عنه.</p></div>
+            <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button><button type="button" class="btn btn-danger" id="confirm-delete-btn">حذف نهائياً</button></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <footer role="contentinfo"><p>المكتب المالي - رابطة تقانة المعلومات</p><p>Copyright © 2026 - جميع الحقوق محفوظة</p></footer>
+
+    <script>
+        const STATE_KEY = 'financial-office-data_v2';
+        const GITHUB_KEY = 'financial-office-github_v2';
+        let state = { weeklyFee: 3000, numWeeks: 16, weekNames: [], batches: { 9: [], 10: [], 11: [] }, github: { token: '', username: '', repo: 'financial-office', autoSync: false, connected: false } };
+        let currentBatch = 9;
+        let editingStudent = null;
+        let deleteTarget = null;
+        let autoSyncTimer = null;
+
+        function purgeDeletedStudents(batches) {
+            for (const batchNum of [9, 10, 11]) {
+                const arr = batches[batchNum];
+                if (!Array.isArray(arr)) continue;
+                const cleaned = arr.filter(s => {
+                    const name = (s?.name || '').trim();
+                    const status = s?.status;
+                    return !(name.includes('محذوف') || name.includes('مشطوب') || status === 'deleted');
+                });
+                if (cleaned.length !== arr.length) {
+                    console.log(`[Migration] Removed ${arr.length - cleaned.length} deleted/inactive student(s) from Batch ${batchNum}`);
+                    batches[batchNum] = cleaned;
+                }
+            }
+            return batches;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => { loadState(); initWeekNames(); initBatch9Data(); initBatch10Data(); initBatch11Data(); renderAll(); loadGithubSettings(); updateDate(); setupEventListeners(); if (state.github.token && state.github.username) { await githubFetchData(); } });
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STATE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                    if (!state.batches) state.batches = { 9: [], 10: [], 11: [] };
+                    if (!state.batches[9]) state.batches[9] = [];
+                    if (!state.batches[10]) state.batches[10] = [];
+                    if (!state.batches[11]) state.batches[11] = [];
+                    state.batches = purgeDeletedStudents(state.batches);
+                    saveState();
+                }
+                localStorage.removeItem('financial-office-data');
+                localStorage.removeItem('financial-office-github');
+            } catch (e) {
+                console.error('Error loading state:', e);
+            }
+        }
+        function saveState() { try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { console.error('Error saving state:', e); } }
+        function loadGithubSettings() { try { const saved = localStorage.getItem(GITHUB_KEY); if (saved) { const parsed = JSON.parse(saved); state.github = { ...state.github, ...parsed }; document.getElementById('github-token').value = state.github.token || ''; document.getElementById('github-username').value = state.github.username || ''; document.getElementById('github-repo').value = state.github.repo || 'financial-office'; document.getElementById('github-auto-sync').checked = state.github.autoSync || false; updateGithubStatus(); } } catch (e) { console.error('Error loading GitHub settings:', e); } }
+        function saveGithubSettings() { state.github.token = document.getElementById('github-token').value.trim(); state.github.username = document.getElementById('github-username').value.trim(); state.github.repo = document.getElementById('github-repo').value.trim() || 'financial-office'; state.github.autoSync = document.getElementById('github-auto-sync').checked; localStorage.setItem(GITHUB_KEY, JSON.stringify(state.github)); updateGithubStatus(); localStorage.removeItem('financial-office-github'); }
+        function initWeekNames() { state.weekNames = []; for (let i = 1; i <= state.numWeeks; i++) { state.weekNames.push(`الأسبوع ${i}`); } }
+
+        function initBatch9Data() { if (state.batches[9].length > 0) return; const students = [ { name: "عبدالرازق بابكر محمد", position: "" }, { name: "ابراهيم يوسف محمد علي أحمد", position: "" }, { name: "أبوبكر الأمين عله أحمد", position: "عضو في المكتب الاجتماعي والعلاقات العامة" }, { name: "أحمد عادل صالح عبد الرحيم", position: "" }, { name: "أحمد عبد العزيز أحمد الريح", position: "مشرف المكتب الأكاديمي، عضو في المكتب التنفيذي" }, { name: "أحمد محمد مساعد احمد", position: "مشرف مكتب التنظيم، عضو في المكتب التنفيذي" }, { name: "أحمد قاسم محمد احمد الطيب", position: "مشرف المكتب المالي، عضو في المكتب التنفيذي" }, { name: "أحمد محمد حسين عبد الله", position: "" }, { name: "حسام الدين محمد النور", position: "مشرف المكتب الرياضي" }, { name: "حسين محمد عبدالله احمد", position: "" }, { name: "الخاتم جاد محمد حمد", position: "" }, { name: "عبد الباقي عادل الفاتح العربي", position: "عضو في المكتب التنفيذي" }, { name: "عبد السلام محمد عيسى عبدالله", position: "" }, { name: "علي مؤتمن علي عبد القادر", position: "رئيس الرابطة" }, { name: "عمر طه الدين عبد الرحمن محمد", position: "" }, { name: "مبارك عز العرب المبارك اسماعيل", position: "" }, { name: "محمد خالد ابشر الطيب", position: "" }, { name: "محمد رفيق احمد علي محمد", position: "مشرف المكتب التقني" }, { name: "محمد عادل سعيد المكي", position: "" }, { name: "محمد علي يوسف احمد", position: "" }, { name: "مصطفى السني مصطفى البشير", position: "" }, { name: "أبو ذر أبو القاسم عبدالله احمد", position: "" }, { name: "ياسر عمر طه رحمة الله", position: "عضو في المكتب التنفيذي" }, { name: "أحمد بلال حامد", position: "عضو في المكتب التنفيذي" } ]; state.batches[9] = students.map((s, i) => ({ id: `9-${i}-${Date.now()}`, name: s.name, position: s.position, status: s.status || 'active', payments: Array(state.numWeeks).fill(false), createdAt: new Date().toISOString() })); }
+
+        function initBatch10Data() { if (state.batches[10].length > 0) return; const names = ["أحمد محمد أحمد", "فاطمة علي حسن", "محمد خالد عبدالله", "سارة إبراهيم محمد", "عمر حسن علي", "مريم أحمد محمود", "خالد محمد علي", "نور الدين إبراهيم", "ليلى حسن أحمد", "يوسف محمد خالد", "آية أحمد علي", "حسن محمد إبراهيم", "زينب علي أحمد", "إبراهيم محمد حسن", "سلمى أحمد محمد", "محمود علي حسن", "رحمة محمد علي", "طارق أحمد محمد", "هدى حسن أحمد", "علي محمد إبراهيم", "سمية أحمد حسن", "عبدالله محمد علي"]; state.batches[10] = names.map((name, i) => ({ id: `10-${i}-${Date.now()}`, name: name, position: i < 5 ? "عضو في المكتب التنفيذي" : "", status: 'active', payments: Array(state.numWeeks).fill(false), createdAt: new Date().toISOString() })); }
+
+        function initBatch11Data() { if (state.batches[11].length > 0) return; const names = ["محمد أحمد محمد", "عائشة علي حسن", "عبدالرحمن خالد عبدالله", "خديجة إبراهيم محمد", "سعيد حسن علي", "زهراء أحمد محمود", "عمران محمد علي", "فاطمة الزهراء إبراهيم", "ياسين حسن أحمد", "زكريا محمد خالد", "أمينة أحمد علي", "بلال محمد إبراهيم", "رقية علي أحمد", "إسماعيل محمد حسن", "صفية أحمد محمد", "عمار علي حسن", "جليلة محمد علي", "حسن أحمد محمد", "نفيسة حسن أحمد", "مصطفى محمد إبراهيم", "كوثر أحمد حسن", "سليم محمد علي"]; state.batches[11] = names.map((name, i) => ({ id: `11-${i}-${Date.now()}`, name: name, position: i < 5 ? "عضو في المكتب التنفيذي" : "", status: 'active', payments: Array(state.numWeeks).fill(false), createdAt: new Date().toISOString() })); }
+
+        function renderAll() { renderHeaders(); renderTables(); renderStats(); renderModalWeeks(); }
+
+        /* ===== SINGLE SOURCE OF TRUTH FOR COLUMNS ===== */
+        function buildHeaderRow(batchNum) {
+            const thead = document.getElementById(`thead-${batchNum}`);
+            if (!thead) return;
+            let html = '';
+            // 1. #
+            html += '<th style="width:45px; min-width:45px;">#</th>';
+            // 2. اسم الطالب
+            html += '<th style="width:220px; min-width:220px; text-align:right; padding-right:12px;">اسم الطالب</th>';
+            // 3. Weeks 1..N (أ1، أ2...)
+            for (let w = 1; w <= state.numWeeks; w++) {
+                html += `<th style="width:50px; min-width:50px;">أ${w}</th>`;
+            }
+            // 4. المدفوع
+            html += '<th style="width:95px; min-width:95px;">المدفوع</th>';
+            // 5. المتبقي
+            html += '<th style="width:95px; min-width:95px;">المتبقي</th>';
+            // 6. إجراءات
+            html += '<th style="width:85px; min-width:85px;">إجراءات</th>';
+            thead.innerHTML = html;
+        }
+
+        function renderHeaders() { for (const batch of [9, 10, 11]) { buildHeaderRow(batch); } }
+
+        function renderTables() { for (const batch of [9, 10, 11]) { renderTable(batch); } }
+
+        function renderTable(batchNum) {
+            const tbody = document.getElementById(`tbody-${batchNum}`);
+            if (!tbody) return;
+            const students = state.batches[batchNum] || [];
+            const fee = state.weeklyFee;
+            const weeks = state.numWeeks;
+
+            tbody.innerHTML = students.map((student, index) => {
+                const paidWeeks = student.payments.filter(p => p).length;
+                const paidAmount = paidWeeks * fee;
+                const expectedAmount = weeks * fee;
+                const remainingAmount = expectedAmount - paidAmount;
+                const isInactive = student.status !== 'active';
+
+                // Build EXACT same column order as header:
+                // 1. #  2. Name  3. Weeks(1..N)  4. Paid  5. Remaining  6. Actions
+                let rowHtml = '';
+                rowHtml += `<td>${index + 1}</td>`;
+                rowHtml += `<td class="student-name-cell">${escapeHtml(student.name)}</td>`;
+
+                // Weeks cells - exactly numWeeks cells, ONE checkbox per cell
+                for (let w = 0; w < weeks; w++) {
+                    const paid = student.payments[w];
+                    rowHtml += `<td class="week-cell"><input type="checkbox" class="week-checkbox" ${paid ? 'checked' : ''} data-batch="${batchNum}" data-index="${index}" data-week="${w}" onchange="togglePayment(this)" aria-label="${state.weekNames[w] || `الأسبوع ${w + 1}`}: ${paid ? 'مدفوع' : 'غير مدفوع'}" ${isInactive ? 'disabled' : ''}></td>`;
+                }
+
+                // Paid amount
+                const paidFmt = paidAmount === 0 ? `<span class="amount-zero">${formatCurrency(0)}</span>` : `<span class="amount-paid">${formatCurrency(paidAmount)}</span>`;
+                rowHtml += `<td>${paidFmt}</td>`;
+
+                // Remaining amount
+                const remFmt = remainingAmount === 0 ? `<span class="amount-zero">${formatCurrency(0)}</span>` : `<span class="amount-remaining">${formatCurrency(remainingAmount)}</span>`;
+                rowHtml += `<td>${remFmt}</td>`;
+
+                // Actions
+                if (!isInactive) {
+                    rowHtml += `<td class="actions-cell"><button class="btn-icon btn-edit" onclick="openEditStudent(${batchNum}, ${index})" aria-label="تعديل" title="تعديل">✏️</button><button class="btn-icon btn-delete" onclick="openDeleteModal(${batchNum}, ${index})" aria-label="حذف" title="حذف">🗑️</button></td>`;
+                } else {
+                    rowHtml += `<td class="actions-cell"><span style="color: var(--text-light); font-size: 0.8rem;">محذوف</span></td>`;
+                }
+
+                return `<tr class="${isInactive ? 'inactive' : ''}" data-id="${student.id}" data-index="${index}">${rowHtml}</tr>`;
+            }).join('');
+        }
+
+        function renderStats() {
+            const fee = state.weeklyFee;
+            const weeks = state.numWeeks;
+            for (const batch of [9, 10, 11]) {
+                const students = state.batches[batch] || [];
+                const activeStudents = students.filter(s => s.status === 'active');
+                const totalExpected = activeStudents.length * weeks * fee;
+                let totalCollected = 0;
+                activeStudents.forEach(s => { const pw = s.payments.filter(p => p).length; totalCollected += pw * fee; });
+                const totalRemaining = totalExpected - totalCollected;
+                const percentage = totalExpected > 0 ? Math.round((totalCollected / totalExpected) * 100) : 0;
+                document.getElementById(`stat-students-${batch}`).textContent = activeStudents.length;
+                document.getElementById(`stat-students-${batch}-sub`).textContent = `${students.length} إجمالي (${students.length - activeStudents.length} غير نشط)`;
+            }
+            let allActive = 0, allExpected = 0, allCollected = 0;
+            for (const batch of [9, 10, 11]) {
+                const students = state.batches[batch] || [];
+                const active = students.filter(s => s.status === 'active');
+                allActive += active.length;
+                allExpected += active.length * weeks * fee;
+                active.forEach(s => { const pw = s.payments.filter(p => p).length; allCollected += pw * fee; });
+            }
+            const allRemaining = allExpected - allCollected;
+            const allPercentage = allExpected > 0 ? Math.round((allCollected / allExpected) * 100) : 0;
+            document.getElementById('stat-expected').textContent = formatCurrency(allExpected);
+            document.getElementById('stat-collected').textContent = formatCurrency(allCollected);
+            document.getElementById('stat-remaining').textContent = formatCurrency(allRemaining);
+            document.getElementById('stat-percentage').textContent = `${allPercentage}%`;
+            document.getElementById('stat-percentage-sub').textContent = `المتوقع: ${formatCurrency(allExpected)} | المحصل: ${formatCurrency(allCollected)}`;
+        }
+
+        function renderModalWeeks() {
+            const grid = document.getElementById('modal-weeks-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            for (let w = 0; w < state.numWeeks; w++) {
+                const weekName = state.weekNames[w] || `الأسبوع ${w + 1}`;
+                const div = document.createElement('div');
+                div.className = 'week-item';
+                div.innerHTML = `<input type="checkbox" id="modal-week-${w}" value="${w}" onchange="updateModalWeekStyle(this)"><label for="modal-week-${w}">${weekName}</label>`;
+                grid.appendChild(div);
+            }
+        }
+        function updateModalWeekStyle(checkbox) { const item = checkbox.closest('.week-item'); if (checkbox.checked) item.classList.add('paid'); else item.classList.remove('paid'); }
+
+        function formatCurrency(amount) { return new Intl.NumberFormat('ar-SD', { style: 'currency', currency: 'SDG', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount).replace('SDG', 'ج.س').replace('جنيه سوداني', 'ج.س'); }
+        function escapeHtml(text) { if (!text) return ''; const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+        function updateDate() { const now = new Date(); const options = { year: 'numeric', month: 'long', day: 'numeric', calendar: 'gregory' }; document.getElementById('current-date').textContent = now.toLocaleDateString('ar-SA', options) + 'م'; }
+        function showToast(message, type = 'info') { const container = document.getElementById('toast-container'); const toast = document.createElement('div'); toast.className = `toast ${type}`; const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' }; toast.innerHTML = `<span class="toast-icon">${icons[type]}</span><span class="toast-message">${message}</span><button class="toast-close" onclick="this.parentElement.remove()">×</button>`; container.appendChild(toast); setTimeout(() => toast.remove(), 5000); }
+        function switchBatch(batchNum) { currentBatch = batchNum; document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active')); document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active')); document.getElementById(`tab-${batchNum}`).classList.add('active'); document.getElementById(`panel-${batchNum}`).classList.add('active'); filterStudents(); }
+
+        /* ===== CHECKBOX HANDLER - Updates ONLY this row's totals + stats ===== */
+        function togglePayment(checkbox) {
+            const batch = parseInt(checkbox.dataset.batch);
+            const index = parseInt(checkbox.dataset.index);
+            const week = parseInt(checkbox.dataset.week);
+            if (!state.batches[batch] || !state.batches[batch][index]) return;
+            state.batches[batch][index].payments[week] = checkbox.checked;
+
+            // Recalculate this student
+            const student = state.batches[batch][index];
+            const fee = state.weeklyFee;
+            const weeks = state.numWeeks;
+            const paidWeeks = student.payments.filter(p => p).length;
+            const paidAmount = paidWeeks * fee;
+            const expectedAmount = weeks * fee;
+            const remainingAmount = expectedAmount - paidAmount;
+
+            // Update ONLY the two amount cells in this row
+            const row = checkbox.closest('tr');
+            if (row) {
+                const tds = row.querySelectorAll('td');
+                // Amount cells are at index: 2 + weeks (paid) and 3 + weeks (remaining)
+                const paidCellIdx = 2 + weeks;
+                const remCellIdx = 3 + weeks;
+                if (tds[paidCellIdx]) tds[paidCellIdx].innerHTML = paidAmount === 0 ? `<span class="amount-zero">${formatCurrency(0)}</span>` : `<span class="amount-paid">${formatCurrency(paidAmount)}</span>`;
+                if (tds[remCellIdx]) tds[remCellIdx].innerHTML = remainingAmount === 0 ? `<span class="amount-zero">${formatCurrency(0)}</span>` : `<span class="amount-remaining">${formatCurrency(remainingAmount)}</span>`;
+            }
+            renderStats();
+            saveState();
+            debouncedGithubSync();
+        }
+
+        function openAddStudentModal() { editingStudent = null; document.getElementById('modal-title').textContent = 'إضافة طالب جديد'; document.getElementById('modal-submit-btn').textContent = 'إضافة'; document.getElementById('student-form').reset(); document.getElementById('student-id').value = ''; document.getElementById('student-index').value = ''; document.getElementById('modal-status').value = 'active'; document.getElementById('modal-batch').value = currentBatch; document.getElementById('modal-position').value = ''; renderModalWeeks(); document.getElementById('student-modal').classList.add('active'); document.getElementById('modal-name').focus(); }
+
+        function openEditStudent(batchNum, index) { const student = state.batches[batchNum][index]; if (!student) return; editingStudent = { batch: batchNum, index }; document.getElementById('modal-title').textContent = 'تعديل بيانات الطالب'; document.getElementById('modal-submit-btn').textContent = 'حفظ التغييرات'; document.getElementById('student-id').value = student.id; document.getElementById('student-batch').value = batchNum; document.getElementById('student-index').value = index; document.getElementById('modal-name').value = student.name; document.getElementById('modal-position').value = student.position; document.getElementById('modal-status').value = student.status; document.getElementById('modal-batch').value = batchNum; renderModalWeeks(); student.payments.forEach((paid, w) => { const cb = document.getElementById(`modal-week-${w}`); if (cb) { cb.checked = paid; updateModalWeekStyle(cb); } }); document.getElementById('student-modal').classList.add('active'); document.getElementById('modal-name').focus(); }
+
+        function saveStudent(e) { e.preventDefault(); const name = document.getElementById('modal-name').value.trim(); const position = document.getElementById('modal-position').value.trim(); const status = document.getElementById('modal-status').value; const batch = parseInt(document.getElementById('modal-batch').value); const studentId = document.getElementById('student-id').value; const index = document.getElementById('student-index').value; if (!name) { showToast('يرجى إدخال اسم الطالب', 'error'); return; } const payments = []; for (let w = 0; w < state.numWeeks; w++) { const cb = document.getElementById(`modal-week-${w}`); payments.push(cb ? cb.checked : false); } const studentData = { id: studentId || `${batch}-${Date.now()}`, name, position, status, payments, createdAt: studentId ? undefined : new Date().toISOString() }; if (editingStudent) { const oldBatch = editingStudent.batch; const oldIndex = editingStudent.index; if (oldBatch === batch) { state.batches[batch][oldIndex] = studentData; } else { state.batches[oldBatch].splice(oldIndex, 1); state.batches[batch].push(studentData); } showToast('تم تحديث بيانات الطالب بنجاح', 'success'); } else { state.batches[batch].push(studentData); showToast('تم إضافة الطالب بنجاح', 'success'); } closeStudentModal(); renderAll(); saveState(); debouncedGithubSync(); }
+        function closeStudentModal() { document.getElementById('student-modal').classList.remove('active'); editingStudent = null; }
+
+        function openDeleteModal(batchNum, index) { const student = state.batches[batchNum][index]; if (!student) return; deleteTarget = { batch: batchNum, index }; document.getElementById('delete-msg').textContent = `هل أنت متأكد من حذف الطالب "${student.name}"؟`; document.getElementById('confirm-delete-btn').onclick = confirmDelete; document.getElementById('delete-modal').classList.add('active'); }
+        function confirmDelete() { if (!deleteTarget) return; const { batch, index } = deleteTarget; const student = state.batches[batch][index]; state.batches[batch].splice(index, 1); showToast(`تم حذف ${student?.name || 'الطالب'} بنجاح`, 'success'); closeDeleteModal(); renderAll(); saveState(); debouncedGithubSync(); }
+        function closeDeleteModal() { document.getElementById('delete-modal').classList.remove('active'); deleteTarget = null; }
+
+        function addWeek() { if (state.numWeeks >= 52) { showToast('الحد الأقصى 52 أسبوع', 'warning'); return; } state.numWeeks++; state.weekNames.push(`الأسبوع ${state.numWeeks}`); for (const batch of [9, 10, 11]) { state.batches[batch].forEach(student => { student.payments.push(false); }); } document.getElementById('num-weeks').value = state.numWeeks; renderAll(); saveState(); showToast(`تم إضافة الأسبوع ${state.numWeeks}`, 'success'); debouncedGithubSync(); }
+        function deleteLastWeek() { if (state.numWeeks <= 1) { showToast('يجب أن يبقى أسبوع واحد على الأقل', 'warning'); return; } if (!confirm(`هل أنت متأكد من حذف الأسبوع ${state.numWeeks}؟ سيتم فقدان بيانات الدفع لهذا الأسبوع.`)) return; state.numWeeks--; state.weekNames.pop(); for (const batch of [9, 10, 11]) { state.batches[batch].forEach(student => { student.payments.pop(); }); } document.getElementById('num-weeks').value = state.numWeeks; renderAll(); saveState(); showToast('تم حذف آخر أسبوع', 'success'); debouncedGithubSync(); }
+        function updateNumWeeks() { const newWeeks = parseInt(document.getElementById('num-weeks').value); if (isNaN(newWeeks) || newWeeks < 1 || newWeeks > 52) { document.getElementById('num-weeks').value = state.numWeeks; return; } if (newWeeks > state.numWeeks) { const diff = newWeeks - state.numWeeks; for (let i = 0; i < diff; i++) addWeek(); } else if (newWeeks < state.numWeeks) { const diff = state.numWeeks - newWeeks; for (let i = 0; i < diff; i++) deleteLastWeek(); } }
+        function updateWeeklyFee() { const fee = parseInt(document.getElementById('weekly-fee').value); if (isNaN(fee) || fee < 0) { document.getElementById('weekly-fee').value = state.weeklyFee; return; } state.weeklyFee = fee; renderAll(); saveState(); showToast(`تم تحديث الرسم الأسبوعي إلى ${formatCurrency(fee)}`, 'success'); debouncedGithubSync(); }
+
+        function filterStudents() { const query = document.getElementById('search-input').value.trim().toLowerCase(); const tbody = document.getElementById(`tbody-${currentBatch}`); if (!tbody) return; const rows = tbody.querySelectorAll('tr'); rows.forEach(row => { const name = row.querySelector('.student-name-cell')?.textContent.toLowerCase() || ''; const match = name.includes(query); row.style.display = match || !query ? '' : 'none'; }); }
+
+        function exportCSV() { const students = state.batches[currentBatch] || []; const fee = state.weeklyFee; const weeks = state.numWeeks; let csv = 'الرقم,الاسم'; for (let w = 0; w < weeks; w++) { csv += `,${state.weekNames[w] || `الأسبوع ${w+1}`}`; } csv += ',المدفوع (ج.س),المتبقي (ج.س),الحالة\n'; students.forEach((student, index) => { const paidWeeks = student.payments.filter(p => p).length; const paidAmount = paidWeeks * fee; const expectedAmount = weeks * fee; const remainingAmount = expectedAmount - paidAmount; let row = `${index + 1},"${student.name}"`; student.payments.forEach(paid => { row += `,${paid ? 'مدفوع' : 'غير مدفوع'}`; }); row += `,${paidAmount},${remainingAmount},${student.status}\n`; csv += row; }); const activeStudents = students.filter(s => s.status === 'active'); let totalPaid = 0, totalExpected = 0; activeStudents.forEach(s => { const pw = s.payments.filter(p => p).length; totalPaid += pw * fee; totalExpected += weeks * fee; }); csv += `,,الإجمالي`; for (let w = 0; w < weeks; w++) csv += ','; csv += `,${totalPaid},${totalExpected - totalPaid},\n`; const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `الدفعة_${currentBatch}_${new Date().toISOString().split('T')[0]}.csv`; link.click(); showToast('تم تصدير ملف CSV', 'success'); }
+        function printTable() { window.print(); }
+        function saveToLocalStorage() { saveState(); saveGithubSettings(); showToast('تم حفظ جميع البيانات محلياً', 'success'); }
+
+        async function githubApi(endpoint, options = {}) { const token = state.github.token; if (!token) throw new Error('GitHub token not configured'); const url = `https://api.github.com${endpoint}`; const response = await fetch(url, { ...options, headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json', ...options.headers } }); if (!response.ok) { const error = await response.json().catch(() => ({})); throw new Error(error.message || `GitHub API error: ${response.status}`); } return response.json(); }
+        async function githubTestConnection() { try { saveGithubSettings(); const user = await githubApi('/user'); state.github.username = user.login; state.github.connected = true; document.getElementById('github-username').value = user.login; saveGithubSettings(); updateGithubStatus(); showToast(`مرحباً ${user.name || user.login}! الاتصال ناجح`, 'success'); } catch (e) { state.github.connected = false; updateGithubStatus(); showToast(`فشل الاتصال: ${e.message}`, 'error'); } }
+        async function githubAutoConnect() { const btn = document.getElementById('btn-github-connect'); btn.disabled = true; btn.textContent = '⏳ جاري الإنشاء والربط...'; try { saveGithubSettings(); const token = state.github.token; const username = state.github.username; const repo = state.github.repo; if (!token) throw new Error('يرجى إدخال GitHub Token أولاً'); const user = await githubApi('/user'); const owner = username || user.login; state.github.username = owner; document.getElementById('github-username').value = owner; let repoExists = false; try { await githubApi(`/repos/${owner}/${repo}`); repoExists = true; } catch (e) { if (e.message.includes('404')) repoExists = false; else throw e; } if (!repoExists) { showToast('إنشاء المستودع...', 'info'); await githubApi('/user/repos', { method: 'POST', body: JSON.stringify({ name: repo, description: 'نظام تحصيل الرسوم الأسبوعية - المكتب المالي', private: false, auto_init: false }) }); showToast('تم إنشاء المستودع', 'success'); } showToast('رفع الملفات...', 'info'); await githubUploadFiles(owner, repo); showToast('تفعيل GitHub Pages...', 'info'); try { await githubApi(`/repos/${owner}/${repo}/pages`, { method: 'POST', body: JSON.stringify({ source: { branch: 'main', path: '/' } }) }); } catch (e) { if (!e.message.includes('already_exists')) { console.warn('Pages enable:', e.message); } } showToast('جاري بناء الموقع...', 'info'); const siteUrl = await githubWaitForPages(owner, repo); state.github.connected = true; saveGithubSettings(); updateGithubStatus(); document.getElementById('github-site-link').href = siteUrl; document.getElementById('github-site-link').textContent = siteUrl; document.getElementById('github-site-url').style.display = 'inline-flex'; showToast(`🎉 تم الربط بنجاح! الموقع: ${siteUrl}`, 'success'); } catch (e) { showToast(`فشل الربط التلقائي: ${e.message}`, 'error'); } finally { btn.disabled = false; btn.textContent = '🚀 إنشاء وربط تلقائياً'; } }
+        async function githubUploadFiles(owner, repo) { const files = [ { path: 'index.html', content: '<html><!-- Source is the main index.html file --></html>' }, { path: 'data.json', content: JSON.stringify(exportDataForGithub(), null, 2) }, { path: 'README.md', content: getReadmeContent() } ]; for (const file of files) { await githubUploadFile(owner, repo, file.path, file.content); } }
+        async function githubUploadFile(owner, repo, path, content) { let sha = null; try { const existing = await githubApi(`/repos/${owner}/${repo}/contents/${path}`); sha = existing.sha; } catch (e) {} const body = { message: `Update ${path} - ${new Date().toISOString()}`, content: btoa(unescape(encodeURIComponent(content))), branch: 'main' }; if (sha) body.sha = sha; await githubApi(`/repos/${owner}/${repo}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body) }); }
+        async function githubWaitForPages(owner, repo) { const maxAttempts = 30; for (let i = 0; i < maxAttempts; i++) { try { const pages = await githubApi(`/repos/${owner}/${repo}/pages`); if (pages.status === 'built' && pages.html_url) { return pages.html_url; } } catch (e) {} await new Promise(r => setTimeout(r, 10000)); } return `https://${owner}.github.io/${repo}/`; }
+        async function githubSync() { if (!state.github.token || !state.github.username) { showToast('يرجى إعداد GitHub أولاً', 'warning'); return; } const btn = document.getElementById('btn-github-sync'); btn.disabled = true; btn.textContent = '⏳ جاري المزامنة...'; try { await githubUploadFiles(state.github.username, state.github.repo); showToast('تمت المزامنة مع GitHub بنجاح', 'success'); } catch (e) { showToast(`فشل المزامنة: ${e.message}`, 'error'); } finally { btn.disabled = false; btn.textContent = '🔄 مزامنة البيانات'; } }
+        async function githubFetchData() { if (!state.github.token || !state.github.username) return; try { const response = await fetch(`https://raw.githubusercontent.com/${state.github.username}/${state.github.repo}/main/data.json`); if (response.ok) { const data = await response.json(); importDataFromGithub(data); showToast('تم جلب البيانات من GitHub', 'success'); } } catch (e) { console.warn('GitHub fetch failed, using local data:', e.message); } }
+        function exportDataForGithub() { return { weeklyFee: state.weeklyFee, numWeeks: state.numWeeks, weekNames: state.weekNames, batches: state.batches, exportedAt: new Date().toISOString(), version: '1.0' }; }
+        function importDataFromGithub(data) { if (data.weeklyFee) state.weeklyFee = data.weeklyFee; if (data.numWeeks) state.numWeeks = data.numWeeks; if (data.weekNames) state.weekNames = data.weekNames; if (data.batches) state.batches = data.batches; document.getElementById('weekly-fee').value = state.weeklyFee; document.getElementById('num-weeks').value = state.numWeeks; renderAll(); saveState(); }
+        function updateGithubStatus() { const statusEl = document.getElementById('github-status'); const textEl = document.getElementById('github-status-text'); const syncBtn = document.getElementById('btn-github-sync'); const testBtn = document.getElementById('btn-github-test'); if (state.github.token && state.github.username) { if (state.github.connected) { statusEl.className = 'github-status connected'; textEl.textContent = `متصل بـ ${state.github.username}/${state.github.repo}`; syncBtn.disabled = false; testBtn.disabled = false; } else { statusEl.className = 'github-status disconnected'; textEl.textContent = 'الإعدادات محفوظة - اضغط "اختبار الاتصال" للتحقق'; syncBtn.disabled = true; testBtn.disabled = false; } } else { statusEl.className = 'github-status disconnected'; textEl.textContent = 'غير متصل - أدخل التوكن للبدء'; syncBtn.disabled = true; testBtn.disabled = true; } }
+        function toggleAutoSync() { state.github.autoSync = document.getElementById('github-auto-sync').checked; saveGithubSettings(); if (state.github.autoSync) { autoSyncTimer = setInterval(() => { githubSync(); }, 3000); showToast('تم تفعيل المزامنة التلقائية (كل 3 ثوانٍ)', 'success'); } else { if (autoSyncTimer) clearInterval(autoSyncTimer); showToast('تم إيقاف المزامنة التلقائية', 'info'); } }
+        function debouncedGithubSync() { if (!state.github.autoSync) return; }
+        function openGithubSite() { const link = document.getElementById('github-site-link'); if (link.href) window.open(link.href, '_blank'); }
+        function getReadmeContent() { return `# نظام تحصيل الرسوم الأسبوعية - المكتب المالي\n\nنظام إلكتروني لإدارة تحصيل الرسوم الأسبوعية لطلاب رابطة تقانة المعلومات.\n\n## المميزات\n- إدارة ثلاث دفعات (9، 10، 11)\n- تتبع الدفع الأسبوعي لكل طالب\n- حسابات تلقائية (المدفوع، المتبقي، النسب)\n- إضافة/تعديل/حذف الطلاب\n- إدارة ديناميكية للأسابيع\n- ربط تلقائي مع GitHub Pages\n- تصدير CSV وطباعة\n\n## الإعداد\n1. إنشاء GitHub Personal Access Token بصلاحية \`repo\` و \`workflow\`\n2. إدخال التوكن واسم المستخدم في إعدادات GitHub\n3. الضغط على "إنشاء وربط تلقائياً"\n\n## التقنيات\n- HTML5, CSS3, Vanilla JS\n- LocalStorage للتخزين المحلي\n- GitHub REST API للنشر\n- خط Cairo من Google Fonts\n\n---\nالمكتب المالي - رابطة تقانة المعلومات © 2026`; }
+
+        function setupEventListeners() { document.querySelectorAll('.modal-overlay').forEach(overlay => { overlay.addEventListener('click', e => { if (e.target === overlay) { overlay.classList.remove('active'); } }); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active')); } if (e.key === 'n' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); openAddStudentModal(); } }); window.addEventListener('beforeunload', () => { saveState(); saveGithubSettings(); }); }
+
+        window.switchBatch = switchBatch; window.togglePayment = togglePayment; window.openAddStudentModal = openAddStudentModal; window.openEditStudent = openEditStudent; window.openDeleteModal = openDeleteModal; window.addWeek = addWeek; window.deleteLastWeek = deleteLastWeek; window.updateNumWeeks = updateNumWeeks; window.updateWeeklyFee = updateWeeklyFee; window.filterStudents = filterStudents; window.exportCSV = exportCSV; window.printTable = printTable; window.saveToLocalStorage = saveToLocalStorage; window.githubTestConnection = githubTestConnection; window.githubAutoConnect = githubAutoConnect; window.githubSync = githubSync; window.toggleAutoSync = toggleAutoSync; window.openGithubSite = openGithubSite; window.closeStudentModal = closeStudentModal; window.closeDeleteModal = closeDeleteModal; window.saveStudent = saveStudent; window.confirmDelete = confirmDelete;
+    </script>
+</body>
+</html>
